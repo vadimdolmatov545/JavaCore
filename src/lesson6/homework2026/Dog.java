@@ -1,46 +1,51 @@
 package lesson6.homework2026;
 
-public class Dog extends Animal {
+public class Dog extends Animal{
 
-    protected final String type;
+    public static final int DEFAULT_MAX_RUN_DISTANCE = 200;
+    public static final int DEFAULT_MAX_SWIM_DISTANCE = 150;
 
-    public Dog(String name, String color, int age, int swimDistance, int runDistance, String type){
-        super(name, color, age, swimDistance, runDistance);
-        this.type = type;
+    private static int count;
+
+    public static int getCount(){
+        return count;
+    }
+
+
+
+    public Dog(int maxSwimDistance, int maxRunDistance){
+        super(maxSwimDistance, maxRunDistance);
+        count++;
+    }
+
+    public Dog(){
+        this(DEFAULT_MAX_RUN_DISTANCE,DEFAULT_MAX_SWIM_DISTANCE);
     }
 
     @Override
-    public void swim() {
-        if (swimDistance <= 0){
-            System.out.println(" Собака " + name + " проплыла " + swimDistance + " метров");
-        } else
-            System.out.println(" Собака " + name + " не может проплыть более 10 метров ");
+    public boolean run (int distance) {
+        if (this.maxRunDistance >= distance) {
+            System.out.printf("Собака пробежала дистанцию %d. Max = %d%n",
+                    distance, maxRunDistance);
+            return true;
+        }
 
-
-    }
-
-    @Override
-    public void run() {
-        if (runDistance <= 500){
-            System.out.println(" Собака " + name + " пробежала " + runDistance + " метров");
-        } else
-            System.out.println(" Собака " + name + " не может пробежать более 500 метров ");
+        System.out.printf("Собака не смогла пробежать дистанцию %d. Max = %d%n",
+                distance, maxRunDistance);
+        return false;
 
     }
 
-    public String getType() {
-        return type;
-    }
+    public boolean swim (int distance){
+        if (this.maxSwimDistance >= distance){
+            System.out.printf("Собака пропылала дистанцию %d. Max = %d%n",
+                    distance, maxSwimDistance);
+            return true;
+        }
 
-    @Override
-    public String toString() {
-        return "Dog{" +
-                "type='" + type + '\'' +
-                ", name='" + name + '\'' +
-                ", color='" + color + '\'' +
-                ", age=" + age +
-                ", swimDistance=" + swimDistance +
-                ", runDistance=" + runDistance +
-                '}';
+        System.out.printf("Собака не смогла проплыть дистанцию %d. Max = %d%n",
+                                distance, maxRunDistance);
+
+        return false;
     }
 }

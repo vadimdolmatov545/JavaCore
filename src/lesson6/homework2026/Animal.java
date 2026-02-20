@@ -2,82 +2,34 @@ package lesson6.homework2026;
 
 public abstract class Animal {
 
-    protected String name;
-    protected String color;
-    protected int age;
-    protected int swimDistance;
-    protected int runDistance;
 
-    public Animal(String name,String color,int age,int swimDistance,int runDistance){
-        this.name = name;
-        this.color = color;
-        this.age = age;
-        this.swimDistance = swimDistance;
-        this.runDistance = runDistance;
+    protected int maxSwimDistance;
+    protected int maxRunDistance;
+
+    protected int count;
+
+    public Animal(int maxSwimDistance, int maxRunDistance){
+        this.maxSwimDistance = maxSwimDistance;
+        this.maxRunDistance = maxRunDistance;
+        count++;
     }
 
-    public String getName() {
-        return name;
+    public abstract boolean swim(int distance);
 
-    }
 
-    public String getColor() {
-        return color;
-
-    }
-
-    public int getAge() {
-        return age;
-
-    }
-
-    public void setName(String name) {
-        this.name = name;
-
-    }
-
-    public void setColor(String color) {
-        this.color = color;
-
-    }
-
-    public void setAge(int age) {
-        this.age = age;
-
-    }
-
-    public int getSwimDistance() {
-        return swimDistance;
-    }
-
-    public int getRunDistance() {
-        return runDistance;
-    }
-
-    public void setSwimDistance(int swimDistance) {
-        this.swimDistance = swimDistance;
-    }
-
-    public void setRunDistance(int runDistance) {
-        this.runDistance = runDistance;
-    }
+    public abstract boolean run(int distance);
 
     public void printInfo(){
-        System.out.println(toString());
+        System.out.println(this);
 
     }
-
-    public abstract void swim();
-
-    public abstract void run();
-
 
     @Override
     public String toString() {
-        return "Animal{" +
-                "name='" + name + '\'' +
-                ", color='" + color + '\'' +
-                ", age=" + age +
+        return this.getClass().getSimpleName() +
+                "{" +
+                ", maxSwimDistance=" + maxSwimDistance +
+                ", maxRunDistance=" + maxRunDistance +
                 '}';
     }
 }

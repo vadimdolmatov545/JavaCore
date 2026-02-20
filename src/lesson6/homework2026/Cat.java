@@ -1,39 +1,50 @@
 package lesson6.homework2026;
 
-public class Cat extends Animal {
+public class Cat extends Animal{
 
-    protected final String type;
+    public static final int DEFAULT_MAX_RUN_DISTANCE = 200;
+    public static final int DEFAULT_MAX_SWIM_DISTANCE = 150;
 
-    public Cat(String name, String color, int age, int swimDistance, int runDistance, String type){
-        super(name, color, age, swimDistance, runDistance);
-        this.type = type;
+
+
+
+    private static int count;
+
+    public static int getCount(){
+        return count;
+
+    }
+
+
+
+    public Cat(int maxSwimDistance, int maxRunDistance){
+        super(maxSwimDistance, maxRunDistance);
+        count++;
+    }
+
+    public Cat(){
+        this(DEFAULT_MAX_RUN_DISTANCE, DEFAULT_MAX_SWIM_DISTANCE);
+
     }
 
     @Override
-    public void swim() {
-        if (swimDistance > 0){
-            System.out.println( " кот " + name + " не умеет плавать");
+    public boolean run (int distance) {
+        if (this.maxRunDistance >= distance) {
+            System.out.printf("Кот пробежал дистанцию %d. Max = %d%n",
+                    distance, maxRunDistance);
+            return true;
         }
 
-    }
-
-    @Override
-    public void run() {
-        if (runDistance <= 200){
-            System.out.println(" кот " + name +" пробежал " + runDistance + " метров ");
-        } else System.out.println( " Кот не может бежать более 200 метров");
+        System.out.printf("Кот не смог пробежать дистанцию %d. Max = %d%n",
+                distance, maxRunDistance);
+        return false;
 
     }
 
-    @Override
-    public String toString() {
-        return "Cat{" +
-                "type='" + type + '\'' +
-                ", name='" + name + '\'' +
-                ", color='" + color + '\'' +
-                ", age=" + age +
-                ", swimDistance=" + swimDistance +
-                ", runDistance=" + runDistance +
-                '}';
+    public boolean swim (int distance){
+
+        System.out.println("Коты не умеют плавать.");
+
+        return false;
     }
 }

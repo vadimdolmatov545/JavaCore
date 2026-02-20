@@ -1,24 +1,36 @@
 package lesson6.homework2026;
 
-import lesson6.homework.Cat;
-import lesson6.homework.Dog;
+import java.util.Random;
 
 public class Test {
     public static void main(String[] args) {
 
-        Cat cat = new Cat("Barsik",300,400);
-        Dog dog = new Dog("Bim",300,400);
-        Dog dog1 = new Dog("m",100,200);
+        Animal [] participants = prepareParticipants();
+        playGame(participants);
 
-        System.out.println("----------------Cat section-------------");
-        cat.runCat();
-        cat.printInfo();
-        cat.swimCat();
-        System.out.println("----------------Dog section-------------");
-        dog.runDog();
-        dog.swimDog();
-        dog1.swimDog();
     }
 
+    private static Animal[] prepareParticipants(){
+        return new Animal[] {
+                new Cat(),
+                new Dog(),
+                new Cat(500 , 200),
+                new Dog(100 , 400)
+        };
+    }
+
+    private static void playGame(Animal [] participants) {
+        Random random = new Random();
+
+        for (Animal participant : participants) {
+            participant.printInfo();
+            System.out.println(participant.run(random.nextInt(500)));
+            System.out.println(participant.swim(random.nextInt(100)));
+            System.out.println();
+
+        }
+        System.out.println(Dog.getCount());
+        System.out.println(Cat.getCount());
+    }
 
 }
