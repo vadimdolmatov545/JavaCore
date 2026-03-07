@@ -28,7 +28,7 @@ public class Cat {
         plate.decreaseFood(appetite);
     }
 
-    public boolean canEat(int satiety) {
+    public boolean canEat() {
         satiety = 0;
         if (this.satiety > appetite) {
             System.out.println(" Кот не голоден");

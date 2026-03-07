@@ -44,7 +44,7 @@ public class Dog extends Animal{
         }
 
         System.out.printf("Собака не смогла проплыть дистанцию %d. Max = %d%n",
-                                distance, maxRunDistance);
+                                distance, maxSwimDistance);
 
         return false;
     }
